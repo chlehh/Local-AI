@@ -1,6 +1,13 @@
-name: socle-ia
+# Ollama et Open WebUI en local
+# Mode CPU par défaut. Pour le GPU NVIDIA, voir docker-compose.gpu.yml et le fichier .env.
+#
+#   cp .env.example .env      # puis renseigner WEBUI_SECRET_KEY
+#   docker compose up -d
+#   docker compose ps         # les services doivent être "healthy"
+name: socle-ia   # garde les volumes existants (modèles, comptes Open WebUI) même si le dossier s'appelle Local-AI
 
-x-logging: &logging
+
+x-logging: &default-logging
   driver: json-file
   options:
     max-size: "10m"
@@ -8,17 +15,21 @@ x-logging: &logging
 
 services:
   ollama:
-    image: ollama/ollama:${OLLAMA_VERSION}
+    image: ollama/ollama:${OLLAMA_VERSION:-0.40.1}
     container_name: ollama
     restart: unless-stopped
+    # API sans authentification : publiée sur 127.0.0.1 uniquement (accès depuis la VM).
+    # Open WebUI y accède par le réseau interne Docker.
     ports:
-      - "127.0.0.1:11434:11434"
+      - "${OLLAMA_BIND:-127.0.0.1}:11434:11434"
     environment:
-      OLLAMA_KEEP_ALIVE: "10m"
-      OLLAMA_MAX_LOADED_MODELS: "1"
-      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-10m}
+      OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-2}   # LLM + modèle d'embedding
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-1}
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-8192}
     volumes:
-      - ollama-data:/root/.ollama
+      - ollama-data:/root/.ollama            # modèles téléchargés (persistants)
+      - ./modelfiles:/modelfiles:ro          # Modelfiles personnalisés (ex. Opencode)
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 30s
@@ -28,33 +39,51 @@ services:
     deploy:
       resources:
         limits:
-          memory: ${OLLAMA_MEM_LIMIT}
+          memory: ${OLLAMA_MEM_LIMIT:-12g}
     security_opt:
       - no-new-privileges:true
-    logging: *logging
+    stop_grace_period: 30s
+    logging: *default-logging
+    networks:
+      - ia-net
 
   open-webui:
-    image: ghcr.io/open-webui/open-webui:${OPEN_WEBUI_VERSION}
+    image: ghcr.io/open-webui/open-webui:${OPEN_WEBUI_VERSION:-v0.11.4}
     container_name: open-webui
     restart: unless-stopped
-    ports:
-      - "3000:8080"
-    environment:
-      OLLAMA_BASE_URL: http://ollama:11434
-      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?WEBUI_SECRET_KEY manquante dans .env}
-    volumes:
-      - open-webui-data:/app/backend/data
     depends_on:
       ollama:
         condition: service_healthy
+    ports:
+      - "${WEBUI_PORT:-3000}:8080"
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?Renseigner WEBUI_SECRET_KEY dans .env}
+      ENABLE_SIGNUP: ${ENABLE_SIGNUP:-true}
+      ANONYMIZED_TELEMETRY: "false"
+      SCARF_NO_ANALYTICS: "true"
+      DO_NOT_TRACK: "true"
+    volumes:
+      - open-webui-data:/app/backend/data    # comptes, conversations, réglages
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
     deploy:
       resources:
         limits:
-          memory: 4g
+          memory: ${WEBUI_MEM_LIMIT:-2g}
     security_opt:
       - no-new-privileges:true
-    logging: *logging
+    logging: *default-logging
+    networks:
+      - ia-net
 
 volumes:
   ollama-data:
   open-webui-data:
+
+networks:
+  ia-net:

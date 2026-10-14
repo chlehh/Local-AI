@@ -1,3 +1,9 @@
+# Surcouche GPU NVIDIA pour Ollama.
+# Prérequis sur la VM : pilote NVIDIA + NVIDIA Container Toolkit (voir README, section GPU).
+# Activation : décommenter la ligne COMPOSE_FILE dans .env, puis `docker compose up -d`.
+# Vérification : `docker compose exec ollama nvidia-smi` et `docker compose exec ollama ollama ps`
+# (colonne PROCESSOR = "100% GPU").
+
 services:
   ollama:
     deploy:

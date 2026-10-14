@@ -1,7 +1,14 @@
 .env
-.env
 .venv/
 __pycache__/
 *.pyc
+calculatrice/reports/
+calculatrice/.coverage
+calculatrice/.pytest_cache/
+calculatrice/.ruff_cache/
+rag/.venv/
+benchmark_rag/.venv/
+.pytest_cache/
+
 .coverage
 htmlcov/

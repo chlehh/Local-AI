@@ -1,0 +1,5 @@
+# Modèle dédié à Opencode : Qwen 3.5 4B (appel d'outils) avec un contexte de 64k,
+# minimum recommandé par la documentation Ollama pour Opencode.
+# Création :  docker compose exec ollama ollama create qwen3.5-opencode -f /modelfiles/qwen3.5-opencode.Modelfile
+FROM qwen3.5:4b
+PARAMETER num_ctx 65536
