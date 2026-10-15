@@ -1,0 +1,22 @@
+[
+  {
+    "id": "court",
+    "description": "Question courte, réponse brève",
+    "prompt": "Explique en trois phrases ce qu'est la virtualisation."
+  },
+  {
+    "id": "code",
+    "description": "Génération de code",
+    "prompt": "Écris une fonction Python est_palindrome(texte) qui ignore la casse, les espaces et la ponctuation. Ajoute une docstring et deux exemples d'utilisation."
+  },
+  {
+    "id": "resume",
+    "description": "Prompt long à résumer (sollicite le traitement du prompt)",
+    "prompt": "Résume en cinq points clés le texte suivant.\n\nLa virtualisation permet d'exécuter plusieurs systèmes d'exploitation isolés sur une même machine physique. Un hyperviseur, comme KVM utilisé par Proxmox VE, répartit les ressources matérielles entre les machines virtuelles : processeur, mémoire, stockage et réseau. Chaque machine virtuelle dispose de son propre noyau et se comporte comme un serveur indépendant, ce qui renforce l'isolation et facilite les sauvegardes, les instantanés et la migration d'une machine d'un hôte à un autre. Les conteneurs, comme ceux gérés par Docker, adoptent une approche plus légère : ils partagent le noyau de l'hôte et n'embarquent que l'application et ses dépendances. Ils démarrent en quelques secondes et consomment moins de mémoire, mais l'isolation est moins forte qu'avec une machine virtuelle. En pratique, les deux technologies se combinent souvent : une machine virtuelle fournit un environnement isolé et reproductible, et des conteneurs y déploient les services applicatifs. Pour l'inférence de modèles de langage, l'accès au GPU est déterminant : il passe par le passthrough PCI au niveau de l'hyperviseur, puis par le NVIDIA Container Toolkit au niveau des conteneurs. Sans GPU, l'inférence repose entièrement sur le processeur et la mémoire vive, ce qui limite la taille des modèles utilisables et le débit de génération."
+  },
+  {
+    "id": "raisonnement",
+    "description": "Problème à résoudre étape par étape",
+    "prompt": "Un train part de Mulhouse à 8 h 15 et roule à 120 km/h vers Strasbourg, située à 110 km. Un second train part de Strasbourg à 8 h 45 et roule vers Mulhouse à 100 km/h. À quelle heure se croisent-ils ? Détaille le calcul."
+  }
+]
