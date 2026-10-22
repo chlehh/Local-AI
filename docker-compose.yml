@@ -1,4 +1,4 @@
-# Ollama et Open WebUI en local
+# Socle IA locale : Ollama (LLM) + Open WebUI (interface) + ChromaDB (base vectorielle)
 # Mode CPU par défaut. Pour le GPU NVIDIA, voir docker-compose.gpu.yml et le fichier .env.
 #
 #   cp .env.example .env      # puis renseigner WEBUI_SECRET_KEY
@@ -81,9 +81,39 @@ services:
     networks:
       - ia-net
 
+  chromadb:
+    image: chromadb/chroma:${CHROMA_VERSION:-0.6.3}
+    container_name: chromadb
+    restart: unless-stopped
+    # Base vectorielle du RAG : publiée sur 127.0.0.1 uniquement (accès depuis la VM).
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: /chroma/chroma
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma-data:/chroma/chroma           # vecteurs et documents indexés (persistants)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/heartbeat')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: ${CHROMA_MEM_LIMIT:-2g}
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+    networks:
+      - ia-net
+
 volumes:
   ollama-data:
   open-webui-data:
+  chroma-data:
 
 networks:
   ia-net:
