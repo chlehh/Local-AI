@@ -1,9 +1,9 @@
-# Socle IA locale : Ollama (LLM) + Open WebUI (interface) + ChromaDB (base vectorielle)
+# Socle IA locale : Ollama (LLM) + Open WebUI (interface) + ChromaDB (base vectorielle) + rag-api (FastAPI)
 # Mode CPU par défaut. Pour le GPU NVIDIA, voir docker-compose.gpu.yml et le fichier .env.
 #
 #   cp .env.example .env      # puis renseigner WEBUI_SECRET_KEY
 #   docker compose up -d
-#   docker compose ps         # les services doivent être "healthy"
+#   docker compose ps         # les quatre services doivent être "healthy"
 name: socle-ia   # garde les volumes existants (modèles, comptes Open WebUI) même si le dossier s'appelle Local-AI
 
 
@@ -60,6 +60,10 @@ services:
       OLLAMA_BASE_URL: http://ollama:11434
       WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?Renseigner WEBUI_SECRET_KEY dans .env}
       ENABLE_SIGNUP: ${ENABLE_SIGNUP:-true}
+      # Connexion au chatbot RAG (API compatible OpenAI de rag-api)
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URL: http://rag-api:8001/v1
+      OPENAI_API_KEY: sk-local-rag
       ANONYMIZED_TELEMETRY: "false"
       SCARF_NO_ANALYTICS: "true"
       DO_NOT_TRACK: "true"
@@ -104,6 +108,41 @@ services:
       resources:
         limits:
           memory: ${CHROMA_MEM_LIMIT:-2g}
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+    networks:
+      - ia-net
+
+  rag-api:
+    build: ./rag
+    image: socle-ia/rag-api:1.0
+    container_name: rag-api
+    restart: unless-stopped
+    depends_on:
+      ollama:
+        condition: service_healthy
+      chromadb:
+        condition: service_healthy
+    # API RAG (FastAPI) : page de test + API compatible OpenAI utilisée par Open WebUI
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
+      LLM_MODEL: ${LLM_MODEL:-llama3.1:8b}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 1g
     security_opt:
       - no-new-privileges:true
     logging: *default-logging

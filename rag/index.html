@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant SIRT</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1d2127; }
+  h1 { font-size: 1.4rem; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 4rem; font: inherit; padding: .5rem; }
+  .ligne { display: flex; gap: .5rem; margin: .5rem 0; align-items: center; flex-wrap: wrap; }
+  button { padding: .5rem 1rem; font: inherit; cursor: pointer; }
+  #reponse { white-space: pre-wrap; background: #f4f6f8; padding: 1rem; border-radius: 6px; min-height: 2rem; }
+  .petit { color: #5d6672; font-size: .85rem; }
+  li { margin: .25rem 0; }
+</style>
+</head>
+<body>
+<h1>Assistant SIRT – IUT de Colmar</h1>
+<p class="petit">Répond à partir de la documentation du service informatique (RAG local : Ollama + ChromaDB).</p>
+<textarea id="q" placeholder="Ex. : Comment me connecter au Wi-Fi avec un iPhone ?"></textarea>
+<div class="ligne">
+  <label>Modèle
+    <select id="model">
+      <option>llama3.1:8b</option>
+      <option>mistral:7b-instruct</option>
+      <option>qwen3.5:4b</option>
+      <option>phi3:mini</option>
+    </select>
+  </label>
+  <button id="go">Demander</button>
+  <span id="etat" class="petit"></span>
+</div>
+<div id="reponse"></div>
+<h2 style="font-size:1rem">Sources</h2>
+<ul id="sources"></ul>
+<p id="metriques" class="petit"></p>
+<script>
+// quand on clique sur "Demander", on envoie la question a /ask et on affiche le resultat
+const $ = (id) => document.getElementById(id);
+$("go").onclick = async () => {
+  const question = $("q").value.trim();
+  if (question.length < 3) return;
+  $("go").disabled = true; $("etat").textContent = "Recherche et génération en cours…";
+  $("reponse").textContent = ""; $("sources").innerHTML = ""; $("metriques").textContent = "";
+  try {
+    const r = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, model: $("model").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.status);
+    $("reponse").textContent = d.reponse;
+    for (const s of d.sources) {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.textContent = s.titre;
+      if (s.url.startsWith("http")) { a.href = s.url; a.target = "_blank"; }  // lien seulement pour le site SIRT
+      li.append(a, ` (${s.origine})`); $("sources").append(li);
+    }
+    const m = d.metriques;
+    $("metriques").textContent = `${m.modele} - total ${m.total_s} s - LLM ${m.llm_s} s - ` +
+      `${m.tokens_par_s} tokens/s - recherche ${m.recherche_ms} ms - embedding ${m.embedding_ms} ms`;
+  } catch (e) { $("reponse").textContent = "Erreur : " + e.message; }
+  $("go").disabled = false; $("etat").textContent = "";
+};
+</script>
+</body>
+</html>
