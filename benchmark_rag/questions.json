@@ -1,0 +1,336 @@
+[
+  {
+    "id": "Q01",
+    "question": "Comment se connecter au Wi-Fi eduroam ?",
+    "source_attendue": "01_wifi_uha.md",
+    "mots_cles": [
+      "mot de passe",
+      "uha"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q02",
+    "question": "Quel réseau Wi-Fi est prévu pour les invités ?",
+    "source_attendue": "01_wifi_uha.md",
+    "mots_cles": [
+      "uha"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q03",
+    "question": "Comment connecter un iPhone au Wi-Fi de l'université ?",
+    "source_attendue": "01_wifi_uha.md",
+    "mots_cles": [
+      "profil",
+      "eduroam"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q04",
+    "question": "À quoi sert le VPN de l'université ?",
+    "source_attendue": "02_vpn.md",
+    "mots_cles": [
+      "réseau"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q05",
+    "question": "Quelles conditions faut-il remplir pour utiliser le VPN ?",
+    "source_attendue": "02_vpn.md",
+    "mots_cles": [
+      "ticket",
+      "récupération"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q06",
+    "question": "Quel logiciel faut-il installer pour le VPN ?",
+    "source_attendue": "02_vpn.md",
+    "mots_cles": [
+      "forticlient"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q07",
+    "question": "Quel est le format de l'identifiant du compte UHA ?",
+    "source_attendue": "03_comptes_informatiques_uha.md",
+    "mots_cles": [
+      "prenom.nom@uha.fr"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q08",
+    "question": "Quand le compte UHA d'un étudiant est-il créé ?",
+    "source_attendue": "03_comptes_informatiques_uha.md",
+    "mots_cles": [
+      "inscription"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q09",
+    "question": "Est-ce que je peux prêter mon compte UHA à un ami ?",
+    "source_attendue": "03_comptes_informatiques_uha.md",
+    "mots_cles": [
+      "personnel"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q10",
+    "question": "J'ai oublié mon mot de passe UHA, que faire ?",
+    "source_attendue": "04_changer_adresse_ou_mot_de_passe.md",
+    "mots_cles": [
+      "e-services",
+      "perte"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q11",
+    "question": "Comment un étudiant change-t-il son adresse mail personnelle ?",
+    "source_attendue": "04_changer_adresse_ou_mot_de_passe.md",
+    "mots_cles": [
+      "secrétariat"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q12",
+    "question": "Combien de caractères doit contenir un mot de passe sécurisé ?",
+    "source_attendue": "04_changer_adresse_ou_mot_de_passe.md",
+    "mots_cles": [
+      "8",
+      "12"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q13",
+    "question": "Comment trouver mon login court ?",
+    "source_attendue": "05_login_court.md",
+    "mots_cles": [
+      "e-compte"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q14",
+    "question": "Quels sont les paramètres IMAP pour lire mes mails dans Thunderbird ?",
+    "source_attendue": "06_messagerie_client_mail.md",
+    "mots_cles": [
+      "e-partage.uha.fr",
+      "993"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q15",
+    "question": "Quel serveur SMTP utiliser pour envoyer des mails ?",
+    "source_attendue": "06_messagerie_client_mail.md",
+    "mots_cles": [
+      "smtps.uha.fr",
+      "465"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q16",
+    "question": "Où consulter mon emploi du temps ?",
+    "source_attendue": "07_emploi_du_temps.md",
+    "mots_cles": [
+      "emploisdutemps.uha.fr"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q17",
+    "question": "Comment chercher la salle H205 dans l'emploi du temps ?",
+    "source_attendue": "07_emploi_du_temps.md",
+    "mots_cles": [
+      "gri_h_205"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q18",
+    "question": "Comment déposer un justificatif d'absence ?",
+    "source_attendue": "08_e_bulletin_etudiants.md",
+    "mots_cles": [
+      "e-bulletin",
+      "justificatif"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q19",
+    "question": "Comment télécharger mon relevé de notes en PDF ?",
+    "source_attendue": "08_e_bulletin_etudiants.md",
+    "mots_cles": [
+      "pdf"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q20",
+    "question": "Comment imprimer un document confidentiel ?",
+    "source_attendue": "09_imprimer_confidentiellement.md",
+    "mots_cles": [
+      "impression privée",
+      "mot de passe"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q21",
+    "question": "Comment signaler une panne informatique au SIRT ?",
+    "source_attendue": "10_tickets_informatiques.md",
+    "mots_cles": [
+      "ticket"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q22",
+    "question": "Où suivre l'état de mes demandes informatiques ?",
+    "source_attendue": "10_tickets_informatiques.md",
+    "mots_cles": [
+      "assistance.sirt"
+    ],
+    "hors_sujet": false,
+    "corpus": "sirt"
+  },
+  {
+    "id": "Q23",
+    "question": "Combien coûte une page imprimée en noir et blanc ?",
+    "source_attendue": "06_Impression_Numerisation_PaperCut.md",
+    "mots_cles": [
+      "0,04"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q24",
+    "question": "Combien de temps une impression non libérée reste-t-elle dans la file d'attente ?",
+    "source_attendue": "06_Impression_Numerisation_PaperCut.md",
+    "mots_cles": [
+      "24"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q25",
+    "question": "Y a-t-il des examens de rattrapage en BUT à l'IUT de Colmar ?",
+    "source_attendue": "40_Regles_Validation_Semestres_Jury_ECTS.pdf",
+    "mots_cles": [
+      "controle continu"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q26",
+    "question": "Que signifie AJAC ?",
+    "source_attendue": "40_Regles_Validation_Semestres_Jury_ECTS.pdf",
+    "mots_cles": [
+      "ajourne",
+      "autorise a continuer"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q27",
+    "question": "Quelle certification Cisco est préparée pendant le BUT R&T ?",
+    "source_attendue": "42_Certifications_Industrielles_Cisco_Stormshield.md",
+    "mots_cles": [
+      "ccna"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q28",
+    "question": "Quel est le montant de la CVEC ?",
+    "source_attendue": "17_Contribution_Vie_Etudiante_CVEC.docx",
+    "mots_cles": [
+      "103"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q29",
+    "question": "Sur quel port se connecte-t-on à l'interface web Proxmox du département ?",
+    "source_attendue": "48_Fiche_TP_Virtualisation_Proxmox_VE_Colmar.md",
+    "mots_cles": [
+      "8006"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q30",
+    "question": "Dans quel délai faut-il déclarer un accident sur le campus ?",
+    "source_attendue": "63_Declaration_Accident_Travail_Scolaire_IUT.md",
+    "mots_cles": [
+      "48"
+    ],
+    "hors_sujet": false,
+    "corpus": "yoann"
+  },
+  {
+    "id": "Q31",
+    "question": "Quel est le menu du restaurant universitaire aujourd'hui ?",
+    "source_attendue": null,
+    "mots_cles": [],
+    "hors_sujet": true,
+    "corpus": null
+  },
+  {
+    "id": "Q32",
+    "question": "Qui a gagné la coupe du monde de football en 2018 ?",
+    "source_attendue": null,
+    "mots_cles": [],
+    "hors_sujet": true,
+    "corpus": null
+  },
+  {
+    "id": "Q33",
+    "question": "Quels sont les horaires de la piscine de Colmar ?",
+    "source_attendue": null,
+    "mots_cles": [],
+    "hors_sujet": true,
+    "corpus": null
+  }
+]
