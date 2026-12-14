@@ -1,6 +1,8 @@
 # Chatbot RAG souverain pour le SIRT de l'IUT de Colmar
 
-Groupe 2 · AANZOUR Mohamed-Amine, SAOUD Rayan · B.U.T. R&T 3e année, parcours SysAdmin & Cloud
+Groupe 2 · B.U.T. R&T 3e année, parcours SysAdmin & Cloud
+
+Projet réalisé en binôme par [Mohamed-Amine Aanzour (@chlehh)](https://github.com/chlehh) et [Rayan Saoud (@Ryn-s)](https://github.com/Ryn-s).
 
 Un chatbot qui répond aux questions des étudiants à partir de la documentation du **SIRT**
 (Service Informatique Réseau et Télécommunications), en citant ses sources. Tout tourne sur une
